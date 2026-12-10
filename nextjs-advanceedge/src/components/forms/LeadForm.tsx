@@ -25,7 +25,7 @@ import {
  * false = forms are completely hidden everywhere.
  * true  = forms are shown.
  */
-export const LEAD_FORM_ENABLED = false;
+export const LEAD_FORM_ENABLED = true;
 
 // Professional legal services list
 const SERVICES = [
