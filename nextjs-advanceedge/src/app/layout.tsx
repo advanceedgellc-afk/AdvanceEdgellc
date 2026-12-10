@@ -39,6 +39,10 @@ export const metadata: Metadata = {
   },
   verification: {
     google: "b2Hg1yNFiU8dS1TOMMXy03tkG3PcPPM9gUnb4OELBHY",
+    other: {
+      // ChatGPT business profile verification for AdvanceEdge Solutions LLC
+      "business-profile-verification": "W5soN-xYPnBLnZPBeitoRhslPbtYi5JvHKWyM75yyq8",
+    },
   },
 };
 
