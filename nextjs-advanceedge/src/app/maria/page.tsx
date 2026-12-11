@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import GhlBookingCalendar from "@/components/forms/GhlBookingCalendar";
 
 /**
@@ -24,6 +25,24 @@ export const metadata: Metadata = {
     description: DESCRIPTION,
     url: "/maria",
     type: "website",
+    siteName: "AdvanceEdge",
+    locale: "en_US",
+    // Link preview image for WhatsApp, LinkedIn, Facebook, etc.
+    images: [
+      {
+        url: "https://www.advanceedgellc.com/og-maria.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Book a call with Maria from AdvanceEdge",
+        type: "image/jpeg",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: TITLE,
+    description: DESCRIPTION,
+    images: ["https://www.advanceedgellc.com/og-maria.jpg"],
   },
 };
 
@@ -32,17 +51,31 @@ export default function BookACallMariaPage() {
     <main className="min-h-screen bg-[#050811] text-white">
       {/* Hero */}
       <section className="flex min-h-[320px] items-center border-b border-white/5 bg-[#050811] md:min-h-[400px]">
-        <div className="mx-auto w-full max-w-6xl px-4 pb-10 pt-28 md:pt-20">
-          <p className="mb-3 font-dm text-sm font-semibold uppercase tracking-widest text-[#FF9A28]">
-            AdvanceEdge
-          </p>
-          <h1 className="mb-4 font-marcellus text-4xl md:text-5xl lg:text-6xl">
-            Book a Call with Maria
-          </h1>
-          <p className="max-w-2xl font-dm text-lg text-gray-300 md:text-xl">
-            Choose a day and time below. You&apos;ll get a confirmation email
-            with the meeting details as soon as your call is booked.
-          </p>
+        <div className="mx-auto flex w-full max-w-6xl flex-col items-start gap-6 px-4 pb-12 pt-36 sm:flex-row sm:items-center sm:gap-10 md:pb-16 md:pt-40">
+          {/* Maria's photo */}
+          <div className="relative h-32 w-32 flex-shrink-0 overflow-hidden rounded-full ring-4 ring-[#FF9A28]/70 ring-offset-4 ring-offset-[#050811] sm:h-40 sm:w-40 md:h-48 md:w-48">
+            <Image
+              src="/team/maria.webp"
+              alt="Maria from AdvanceEdge"
+              fill
+              priority
+              sizes="(min-width: 768px) 192px, (min-width: 640px) 160px, 128px"
+              className="object-cover"
+            />
+          </div>
+
+          <div>
+            <p className="mb-3 font-dm text-sm font-semibold uppercase tracking-widest text-[#FF9A28]">
+              AdvanceEdge
+            </p>
+            <h1 className="mb-4 font-marcellus text-4xl md:text-5xl lg:text-6xl">
+              Book a Call with Maria
+            </h1>
+            <p className="max-w-2xl font-dm text-lg text-gray-300 md:text-xl">
+              Choose a day and time below. You&apos;ll get a confirmation email
+              with the meeting details as soon as your call is booked.
+            </p>
+          </div>
         </div>
       </section>
 
