@@ -6,6 +6,8 @@ const CALENDAR_ID = "s54GZdTRGQGhxQIVqVvU";
 
 type GhlBookingCalendarProps = {
   className?: string;
+  /** GHL calendar ID to show. Defaults to the main AdvanceEdge calendar. */
+  calendarId?: string;
   /** Unique iframe id. Give each copy on a page its own id (e.g. the pop-up). */
   iframeId?: string;
   /** Height reserved before the embed script resizes the calendar to fit. */
@@ -21,7 +23,8 @@ type GhlBookingCalendarProps = {
 /** GoHighLevel booking calendar (api.advanceedgellc.com). */
 export default function GhlBookingCalendar({
   className = "",
-  iframeId = `${CALENDAR_ID}_1791993401152`,
+  calendarId = CALENDAR_ID,
+  iframeId = `${calendarId}_1791993401152`,
   minHeight = 700,
   fillContainer = false,
 }: GhlBookingCalendarProps) {
@@ -34,7 +37,7 @@ export default function GhlBookingCalendar({
       />
 
       <iframe
-        src={`https://api.advanceedgellc.com/widget/booking/${CALENDAR_ID}`}
+        src={`https://api.advanceedgellc.com/widget/booking/${calendarId}`}
         id={iframeId}
         title="Book a call with AdvanceEdge"
         allow="payment"
