@@ -28,21 +28,29 @@ export const metadata: Metadata = {
     siteName: "AdvanceEdge",
     locale: "en_US",
     // Link preview image for WhatsApp, LinkedIn, Facebook, etc.
+    // Square photo so WhatsApp shows Maria's face in the thumbnail.
+    // Give a changed image a new file name so apps fetch it fresh.
     images: [
       {
-        url: "https://www.advanceedgellc.com/og-maria.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Book a call with Maria from AdvanceEdge",
+        url: "https://www.advanceedgellc.com/team/maria-share.jpg",
+        width: 600,
+        height: 600,
+        alt: "Maria from AdvanceEdge",
         type: "image/jpeg",
       },
     ],
   },
+  // This page only: Maria's photo as the browser tab icon and home-screen icon.
+  // Every other page keeps the AdvanceEdge icon from layout.tsx.
+  icons: {
+    icon: [{ url: "/team/maria-icon.png", type: "image/png", sizes: "192x192" }],
+    apple: [{ url: "/team/maria-apple-icon.png", sizes: "180x180" }],
+  },
   twitter: {
-    card: "summary_large_image",
+    card: "summary",
     title: TITLE,
     description: DESCRIPTION,
-    images: ["https://www.advanceedgellc.com/og-maria.jpg"],
+    images: ["https://www.advanceedgellc.com/team/maria-share.jpg"],
   },
 };
 
